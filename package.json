@@ -1,0 +1,12 @@
+{
+  "name": "citgo-express-mart",
+  "version": "1.0.0",
+  "description": "CITGO Express Mart — Convenience Store, TriCLEAN Gas Station, and Drive-Thru Facility",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

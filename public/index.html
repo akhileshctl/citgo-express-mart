@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CITGO Express Mart — Convenience Store, Gas Station &amp; Drive-Thru</title>
+  <meta name="description" content="Visit CITGO Express Mart for TOP TIER TriCLEAN fuel, a 24-hour fresh convenience market, and a fast dual-lane drive-thru window for coffee, snacks, drinks, and essentials." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'%3E%3Cpolygon points='50,2 2,86 98,86' fill='%23FFFFFF'/%3E%3Cpolygon points='50,6 6,83 50,57' fill='%23F47920'/%3E%3Cpolygon points='50,6 94,83 50,57' fill='%23B5121B'/%3E%3Cpolygon points='6,83 94,83 50,57' fill='%23E31837'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
+</head>
+<body>
+  <!-- Top Operational Strip -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-group">
+        <span class="status-indicator" id="market-status-text">Fuel &amp; Market Open 24/7</span>
+        <span class="utility-divider" aria-hidden="true">·</span>
+        <span id="drivethru-status-text">Drive-Thru Window: 5:00 AM – 11:00 PM Daily</span>
+      </div>
+      <div class="utility-group utility-right">
+        <a href="#location" class="utility-link">2480 Oakridge Pkwy, Exit 14B</a>
+        <span class="utility-divider" aria-hidden="true">·</span>
+        <a href="tel:+15552348910" class="utility-link">(555) 234-8910</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="CITGO Express Mart Home">
+        <svg class="citgo-trimark" viewBox="0 0 100 88" width="44" height="39" role="img" aria-label="CITGO Trimark Logo">
+          <defs>
+            <linearGradient id="trimark-left" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F9A11B" />
+              <stop offset="100%" stop-color="#F05123" />
+            </linearGradient>
+            <linearGradient id="trimark-bottom" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#E31837" />
+              <stop offset="100%" stop-color="#C8102E" />
+            </linearGradient>
+            <linearGradient id="trimark-right" x1="20%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D91E2A" />
+              <stop offset="100%" stop-color="#9E0B22" />
+            </linearGradient>
+          </defs>
+          <!-- Outer white bevel halo for contrast -->
+          <polygon points="50,2 2,86 98,86" fill="#FFFFFF" />
+          <!-- Left Warm Flame Facet -->
+          <polygon points="50,6 6,83 50,57" fill="url(#trimark-left)" />
+          <!-- Right Deep Crimson Facet -->
+          <polygon points="50,6 94,83 50,57" fill="url(#trimark-right)" />
+          <!-- Bottom Bright Red Facet -->
+          <polygon points="6,83 94,83 50,57" fill="url(#trimark-bottom)" />
+          <!-- Subtle crisp facet ridge highlights -->
+          <line x1="50" y1="6" x2="50" y2="57" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+          <line x1="6" y1="83" x2="50" y2="57" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+          <line x1="94" y1="83" x2="50" y2="57" stroke="rgba(0,0,0,0.16)" stroke-width="1.2" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-citgo">CITGO</span>
+          <span class="brand-sub">Express Mart &amp; Drive-Thru</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#fuel" class="nav-link">Fuel Prices</a>
+        <a href="#drive-thru" class="nav-link">Drive-Thru</a>
+        <a href="#market" class="nav-link">Fresh Market</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#location" class="nav-link">Hours &amp; Location</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-trigger" id="open-bag-btn" aria-haspopup="dialog" aria-controls="bag-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="bag-label">Drive-Thru Bag</span>
+          <span class="bag-count" id="header-bag-count">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#fuel" class="mobile-nav-link">Fuel Prices</a>
+        <a href="#drive-thru" class="mobile-nav-link">Drive-Thru Menu</a>
+        <a href="#market" class="mobile-nav-link">Fresh Market</a>
+        <a href="#services" class="mobile-nav-link">Forecourt &amp; Services</a>
+        <a href="#location" class="mobile-nav-link">Hours &amp; Location</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-media">
+        <img
+          src="/images/hero-station.jpg"
+          alt="CITGO Express Mart gas station canopy with fuel pumps, brick convenience store, and dedicated drive-thru lane at twilight"
+          class="hero-img"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">CITGO TriCLEAN® Fuel · 24/7 Market · Express Drive-Thru</p>
+          <h1 id="hero-heading">Fuel Up. Roll Through. Get Going.</h1>
+          <p class="hero-lead">
+            Top-tier CITGO gasoline, a spotless 24-hour convenience store, and a dedicated drive-thru window for fresh-brewed coffee, hot breakfast, cold drinks, and everyday essentials without leaving your seat.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#drive-thru" class="btn btn-primary" id="hero-drivethru-cta">Build Drive-Thru Order</a>
+            <a href="#fuel" class="btn btn-ghost" id="hero-fuel-cta">Check Fuel &amp; Savings</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>Fuel Pumps</dt>
+              <dd>12 High-Speed Lanes</dd>
+            </div>
+            <div>
+              <dt>Drive-Thru Speed</dt>
+              <dd>Under 90 Sec Avg.</dd>
+            </div>
+            <div>
+              <dt>Clearance</dt>
+              <dd>9'6" SUV &amp; Van Ready</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Roadside Canopy Price Totem -->
+        <aside class="price-totem" aria-label="Today's Fuel Prices">
+          <div class="totem-header">
+            <div class="totem-brand">
+              <svg class="citgo-trimark-sm" viewBox="0 0 100 88" width="30" height="26" aria-hidden="true">
+                <polygon points="50,3 3,85 97,85" fill="#FFFFFF" />
+                <polygon points="50,7 7,82 50,57" fill="#F47920" />
+                <polygon points="50,7 93,82 50,57" fill="#B5121B" />
+                <polygon points="7,82 93,82 50,57" fill="#E31837" />
+              </svg>
+              <div>
+                <span class="totem-title">CITGO FUEL BOARD</span>
+                <span class="totem-subtitle">TriCLEAN® TOP TIER™</span>
+              </div>
+            </div>
+
+            <div class="payment-toggle" role="group" aria-label="Select fuel payment method">
+              <button type="button" class="toggle-btn is-active" data-pay-mode="cash" id="totem-cash-btn">Cash</button>
+              <button type="button" class="toggle-btn" data-pay-mode="credit" id="totem-credit-btn">Credit</button>
+            </div>
+          </div>
+
+          <div class="totem-rows" id="hero-fuel-board">
+            <!-- Populated by app.js with SSR-safe defaults -->
+            <div class="totem-row">
+              <div class="grade-meta">
+                <span class="grade-tag">87</span>
+                <span class="grade-name">Regular</span>
+              </div>
+              <div class="led-price">$3.19<sup>9</sup></div>
+            </div>
+            <div class="totem-row">
+              <div class="grade-meta">
+                <span class="grade-tag">89</span>
+                <span class="grade-name">Plus</span>
+              </div>
+              <div class="led-price">$3.59<sup>9</sup></div>
+            </div>
+            <div class="totem-row">
+              <div class="grade-meta">
+                <span class="grade-tag">93</span>
+                <span class="grade-name">Super</span>
+              </div>
+              <div class="led-price">$3.99<sup>9</sup></div>
+            </div>
+            <div class="totem-row totem-row-diesel">
+              <div class="grade-meta">
+                <span class="grade-tag grade-diesel">DSL</span>
+                <span class="grade-name">Diesel</span>
+              </div>
+              <div class="led-price led-green">$3.64<sup>9</sup></div>
+            </div>
+          </div>
+
+          <div class="totem-footer">
+            <span>Save 5¢–20¢/gal with Club CITGO®</span>
+            <span class="totem-open">Pumps 24/7</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Fuel Station & Savings Calculator -->
+    <section class="section section-light" id="fuel" aria-labelledby="fuel-heading">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <p class="section-kicker">CITGO Gas Station Forecourt</p>
+            <h2 id="fuel-heading">Clean-Burning TriCLEAN® Fuel at Every Pump</h2>
+          </div>
+          <p class="section-summary">
+            Every grade meets TOP TIER™ detergent standards to help protect engine valves and maintain fuel economy. Pay at the pump with contactless tap, chip card, or Club CITGO mobile checkout.
+          </p>
+        </div>
+
+        <div class="fuel-layout">
+          <!-- Interactive Fuel Cards -->
+          <div class="fuel-grades-panel">
+            <div class="fuel-panel-bar">
+              <h3>Current Pump Prices</h3>
+              <div class="payment-toggle payment-toggle-light" role="group" aria-label="Fuel payment price mode">
+                <button type="button" class="toggle-btn is-active" data-pay-mode="cash" id="fuel-cash-btn">Cash / Debit</button>
+                <button type="button" class="toggle-btn" data-pay-mode="credit" id="fuel-credit-btn">Credit Card</button>
+              </div>
+            </div>
+
+            <div class="fuel-grade-list" id="fuel-grade-cards">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+
+            <ul class="forecourt-features">
+              <li><strong>12 High-Speed Dispensers</strong> — minimal wait during rush hour</li>
+              <li><strong>Tap-to-Pay at Pump</strong> — Apple Pay, Google Pay &amp; Fleet Cards</li>
+              <li><strong>High-Flow Diesel Lanes</strong> — accessible outer islands for pickups &amp; vans</li>
+              <li><strong>Free Air &amp; Vacuum Bay</strong> — digital tire gauge on the north apron</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Fill-Up & Club CITGO Estimator -->
+          <div class="estimator-card" aria-labelledby="estimator-title">
+            <div class="estimator-head">
+              <h3 id="estimator-title">Fill-Up &amp; Club CITGO® Estimator</h3>
+              <p>Estimate your stop cost and instant rewards savings before you pull in.</p>
+            </div>
+
+            <div class="estimator-field">
+              <label for="calc-grade">Fuel Grade</label>
+              <select id="calc-grade" class="select-input">
+                <option value="regular">Regular 87 — TriCLEAN®</option>
+                <option value="plus">Plus 89 — TriCLEAN®</option>
+                <option value="super">Super 93 — TOP TIER™</option>
+                <option value="diesel">Ultra-Low Sulfur Diesel</option>
+              </select>
+            </div>
+
+            <div class="estimator-field">
+              <div class="range-label-row">
+                <label for="calc-gallons">Estimated Gallons</label>
+                <span class="mono-value" id="calc-gallons-display">14 gal</span>
+              </div>
+              <input type="range" id="calc-gallons" min="5" max="35" step="1" value="14" class="range-slider" />
+              <div class="range-ticks">
+                <span>5 gal</span>
+                <span>15 gal</span>
+                <span>25 gal</span>
+                <span>35 gal</span>
+              </div>
+            </div>
+
+            <div class="estimator-field">
+              <span class="field-label">Club CITGO® Member Tier</span>
+              <div class="tier-selector" role="group" aria-label="Club CITGO discount tier">
+                <button type="button" class="tier-btn" data-discount="0" id="tier-none">Standard</button>
+                <button type="button" class="tier-btn is-active" data-discount="0.05" id="tier-daily">Daily 5¢/gal</button>
+                <button type="button" class="tier-btn" data-discount="0.20" id="tier-tuesday">Triple Tue 20¢/gal</button>
+              </div>
+            </div>
+
+            <div class="estimator-output">
+              <div class="output-row">
+                <span>Pump Price / Gal</span>
+                <strong class="mono-value" id="calc-unit-price">$3.199</strong>
+              </div>
+              <div class="output-row">
+                <span>Club CITGO® Savings</span>
+                <strong class="mono-value text-emerald" id="calc-savings">-$0.70</strong>
+              </div>
+              <div class="output-divider"></div>
+              <div class="output-row output-total">
+                <span>Estimated Total</span>
+                <strong class="mono-value" id="calc-total">$44.09</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drive-Thru Facility Showcase + Interactive Menu -->
+    <section class="section section-warm" id="drive-thru" aria-labelledby="drivethru-heading">
+      <div class="container">
+        <div class="drivethru-intro">
+          <div class="drivethru-copy">
+            <p class="section-kicker">Dedicated Drive-Thru Window</p>
+            <h2 id="drivethru-heading">Convenience Store Essentials Without Stepping Out</h2>
+            <p class="section-summary">
+              Skip parking on rainy mornings, school runs, or late-night trips. Pull right up to our covered drive-thru lane on the east side of the store for freshly brewed coffee, hot breakfast sandwiches, cold drinks, bagged ice, and travel essentials handed straight to your window.
+            </p>
+
+            <ol class="steps-list">
+              <li>
+                <span class="step-num">01</span>
+                <div>
+                  <strong>Pull into the East Express Lane</strong>
+                  <p>Wide 9'6" clearance lane with bright illuminated menu boards and zero-curb turn radius.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <div>
+                  <strong>Order at the Board or Use Your Window List</strong>
+                  <p>Build your bag below to generate a quick read-back ticket with estimated total before you arrive.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <div>
+                  <strong>Tap, Grab &amp; Roll in Under 90 Seconds</strong>
+                  <p>Contactless card, mobile wallet, or cash accepted right at the sliding pickup window.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <figure class="editorial-figure">
+            <img
+              src="/images/drive-thru.jpg"
+              alt="Friendly CITGO Express Mart attendant handing an iced coffee and kraft snack bag through the modern drive-thru window"
+            />
+            <figcaption>
+              <strong>Drive-Thru Hours:</strong> 5:00 AM – 11:00 PM Daily · Valid 21+ photo ID checked at window for age-restricted items.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Interactive Drive-Thru Menu -->
+        <div class="menu-wrapper" aria-labelledby="menu-title">
+          <div class="menu-toolbar">
+            <div>
+              <h3 id="menu-title">Drive-Thru Express Menu</h3>
+              <p class="menu-sub">Add items to prepare a quick speaker-box ticket for the pickup window.</p>
+            </div>
+
+            <div class="menu-controls">
+              <div class="search-box">
+                <label for="menu-search" class="sr-only">Search drive-thru items</label>
+                <input type="search" id="menu-search" placeholder="Search coffee, ice, snacks..." autocomplete="off" />
+              </div>
+              <div class="category-tabs" role="tablist" aria-label="Drive-Thru menu categories" id="menu-category-tabs">
+                <button type="button" class="cat-tab is-active" role="tab" aria-selected="true" data-category="all">All</button>
+                <button type="button" class="cat-tab" role="tab" aria-selected="false" data-category="coffee">Coffee &amp; Iced</button>
+                <button type="button" class="cat-tab" role="tab" aria-selected="false" data-category="hot">Hot Grab &amp; Go</button>
+                <button type="button" class="cat-tab" role="tab" aria-selected="false" data-category="cold">Cold Drinks</button>
+                <button type="button" class="cat-tab" role="tab" aria-selected="false" data-category="essentials">Snacks &amp; Essentials</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-grid" id="drivethru-menu-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+          <p class="empty-menu-msg" id="empty-menu-msg" hidden>No drive-thru items match your search. Try another term or browse All.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- In-Store Convenience Market -->
+    <section class="section section-light" id="market" aria-labelledby="market-heading">
+      <div class="container market-grid">
+        <figure class="editorial-figure">
+          <img
+            src="/images/fresh-market.jpg"
+            alt="Inside CITGO Express Mart showing freshly brewed coffee bar, warm breakfast sandwiches, and chilled craft beverages"
+          />
+          <figcaption>
+            Spotless, brightly lit market open 24 hours with freshly ground bean-to-cup coffee every morning.
+          </figcaption>
+        </figure>
+
+        <div class="market-copy">
+          <p class="section-kicker">Inside the 24-Hour Convenience Store</p>
+          <h2 id="market-heading">A Fresh Neighborhood Market Built for Real Stops</h2>
+          <p class="section-summary">
+            Stepping inside while you refuel? Our store is stocked for commuters, families, and late-night travelers alike — with fresh-baked morning pastries, a walk-in 34°F beverage cave, and everyday household staples.
+          </p>
+
+          <div class="market-highlights">
+            <article class="highlight-item">
+              <h3>Bean-to-Cup Coffee Bar</h3>
+              <p>Freshly ground dark roast, Colombian medium, espresso lattes, iced cold brew, and flavor syrups brewed on demand.</p>
+            </article>
+            <article class="highlight-item">
+              <h3>Hot Kitchen &amp; Roller Grill</h3>
+              <p>Warm breakfast brioche sandwiches, crisp hash browns, savory empanadas, pizza slices, and all-beef franks.</p>
+            </article>
+            <article class="highlight-item">
+              <h3>34°F Walk-In Beverage Cave</h3>
+              <p>Ice-cold craft sodas, energy drinks, sports hydration, multipacks, and bagged crystal-clear party ice.</p>
+            </article>
+            <article class="highlight-item">
+              <h3>Everyday Pantry &amp; Auto Care</h3>
+              <p>Milk, bread, phone chargers, motor oil, washer fluid, wiper blades, over-the-counter remedies, and lottery.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Rewards Banner -->
+    <section class="section section-navy" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header-split section-header-dark">
+          <div>
+            <p class="section-kicker kicker-amber">Full-Service Stop</p>
+            <h2 id="services-heading">Everything You Need in One Turn</h2>
+          </div>
+          <p class="section-summary summary-dark">
+            Designed for effortless entry and exit off Oakridge Parkway, with dedicated lanes separating fuel traffic from drive-thru and car wash bays.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-index">01</span>
+            <h3>Touchless Express Car Wash</h3>
+            <p>High-pressure soft-water wash tunnel with undercarriage salt flush, triple-foam wax, and heated blowers. Open 6 AM – 10 PM.</p>
+            <span class="service-meta">From $9.00 · Save $2 with any fill-up</span>
+          </article>
+          <article class="service-card">
+            <span class="service-index">02</span>
+            <h3>Dual-Access Drive-Thru Lane</h3>
+            <p>Dedicated bypass lane keeps drive-thru customers moving even when all 12 fuel pumps are busy during weekday rush hours.</p>
+            <span class="service-meta">9'6" clearance · Avg. wait under 90s</span>
+          </article>
+          <article class="service-card">
+            <span class="service-index">03</span>
+            <h3>Club CITGO® Rewards</h3>
+            <p>Save 3¢–5¢ per gallon every single day, plus 20¢/gal on Triple-Save Tuesdays, and earn points on in-store and drive-thru drinks.</p>
+            <span class="service-meta">Enter phone # at pump or window</span>
+          </article>
+          <article class="service-card">
+            <span class="service-index">04</span>
+            <h3>Clean Facilities &amp; ATM</h3>
+            <p>Hourly-inspected family restrooms, fee-free partner ATM, lottery terminal, free Wi-Fi, and bright LED security lighting 24/7.</p>
+            <span class="service-meta">Open 24 Hours · ADA Accessible</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Hours -->
+    <section class="section section-light" id="location" aria-labelledby="location-heading">
+      <div class="container location-grid">
+        <div class="location-details">
+          <p class="section-kicker">Visit Us Today</p>
+          <h2 id="location-heading">Location, Hours &amp; Lane Access</h2>
+          <p class="section-summary">
+            Located on the northeast corner of Oakridge Parkway &amp; Commerce Drive, right off Highway 40 Exit 14B. Easy right-in, right-out access from both streets.
+          </p>
+
+          <dl class="info-list">
+            <div>
+              <dt>Street Address</dt>
+              <dd>2480 Oakridge Parkway, Suite A · Exit 14B</dd>
+            </div>
+            <div>
+              <dt>Store Phone</dt>
+              <dd><a href="tel:+15552348910">(555) 234-8910</a></dd>
+            </div>
+            <div>
+              <dt>Accepted Payments</dt>
+              <dd>Cash, Debit, Visa, Mastercard, Amex, Discover, Apple Pay, Google Pay, CITGO Plus Card &amp; WEX Fleet</dd>
+            </div>
+            <div>
+              <dt>Drive-Thru Entrance</dt>
+              <dd>East side apron immediately past the main entrance (look for illuminated green &amp; red lane signage)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hours-card">
+          <h3>Operating Hours</h3>
+          <ul class="hours-list">
+            <li>
+              <span>CITGO Gas Station &amp; Pumps</span>
+              <strong>Open 24 Hours</strong>
+            </li>
+            <li>
+              <span>Convenience Store &amp; Coffee Bar</span>
+              <strong>Open 24 Hours</strong>
+            </li>
+            <li>
+              <span>Drive-Thru Express Window</span>
+              <strong>5:00 AM – 11:00 PM Daily</strong>
+            </li>
+            <li>
+              <span>Touchless Express Car Wash</span>
+              <strong>6:00 AM – 10:00 PM Daily</strong>
+            </li>
+            <li>
+              <span>Hot Breakfast Kitchen</span>
+              <strong>5:00 AM – 11:30 AM Daily</strong>
+            </li>
+          </ul>
+          <div class="hours-note">
+            <strong>Age-Restricted Purchases:</strong> Valid government-issued photo ID is strictly required at both the in-store counter and drive-thru window for tobacco, vape, or alcohol (21+).
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-lockup brand-lockup-footer">
+          <svg class="citgo-trimark" viewBox="0 0 100 88" width="40" height="35" aria-hidden="true">
+            <polygon points="50,2 2,86 98,86" fill="#FFFFFF" />
+            <polygon points="50,6 6,83 50,57" fill="#F47920" />
+            <polygon points="50,6 94,83 50,57" fill="#B5121B" />
+            <polygon points="6,83 94,83 50,57" fill="#E31837" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-citgo brand-citgo-white">CITGO</span>
+            <span class="brand-sub brand-sub-light">Express Mart &amp; Drive-Thru</span>
+          </div>
+        </div>
+        <p class="footer-tagline">
+          Locally operated CITGO gas station, 24-hour convenience store, and express drive-thru serving Oakridge commuters and travelers every day.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#fuel">Today's Fuel Prices</a></li>
+          <li><a href="#drive-thru">Drive-Thru Menu</a></li>
+          <li><a href="#market">In-Store Market</a></li>
+          <li><a href="#services">Car Wash &amp; Rewards</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Station Info</h4>
+        <ul>
+          <li>2480 Oakridge Pkwy, Exit 14B</li>
+          <li>Phone: (555) 234-8910</li>
+          <li>Fuel &amp; Store: Open 24/7</li>
+          <li>Drive-Thru: 5 AM – 11 PM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year">2026</span> CITGO Express Mart &amp; Drive-Thru. All rights reserved.</p>
+      <p class="footer-disclaimer">Fuel prices displayed reflect current station postings and are subject to change at the pump.</p>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Drive-Thru Express Bag Drawer -->
+  <div class="drawer-backdrop" id="bag-backdrop" hidden></div>
+  <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="bag-drawer-title">Drive-Thru Express Bag</h2>
+        <p class="drawer-sub">Prepare your list ahead for faster window pickup</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-bag-btn" aria-label="Close drive-thru bag">
+        &times;
+      </button>
+    </div>
+
+    <div class="drawer-body" id="bag-items-container">
+      <!-- Dynamic items or empty state -->
+    </div>
+
+    <!-- Generated Window Ticket View -->
+    <div class="window-ticket" id="window-ticket" hidden>
+      <div class="ticket-header">
+        <span class="ticket-label">DRIVE-THRU READ-BACK TICKET</span>
+        <strong class="ticket-code" id="ticket-code">DT-000</strong>
+      </div>
+      <p class="ticket-hint">Read this list at the speaker box or show your screen at the east drive-thru window.</p>
+      <ul class="ticket-items" id="ticket-items-list"></ul>
+      <div class="ticket-summary-block">
+        <div class="bag-row">
+          <span>Subtotal</span>
+          <span class="mono-value" id="ticket-subtotal-amount">$0.00</span>
+        </div>
+        <div class="bag-row">
+          <span>Est. Tax (7%)</span>
+          <span class="mono-value" id="ticket-tax-amount">$0.00</span>
+        </div>
+        <div class="ticket-totals">
+          <span>Estimated Window Total</span>
+          <strong class="mono-value" id="ticket-total-amount">$0.00</strong>
+        </div>
+      </div>
+      <div class="ticket-actions">
+        <button type="button" class="btn btn-outline-dark btn-sm" id="copy-ticket-btn">Copy Order List</button>
+        <button type="button" class="btn btn-ghost-dark btn-sm" id="edit-bag-btn">Edit Bag</button>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="bag-footer">
+      <div class="bag-summary-rows">
+        <div class="bag-row">
+          <span>Est. Window Prep Time</span>
+          <strong id="bag-prep-time">~60 sec</strong>
+        </div>
+        <div class="bag-row">
+          <span>Subtotal</span>
+          <span class="mono-value" id="bag-subtotal">$0.00</span>
+        </div>
+        <div class="bag-row">
+          <span>Est. Tax (7%)</span>
+          <span class="mono-value" id="bag-tax">$0.00</span>
+        </div>
+        <div class="bag-row bag-total-row">
+          <span>Estimated Total</span>
+          <strong class="mono-value" id="bag-total">$0.00</strong>
+        </div>
+      </div>
+
+      <div class="drawer-cta-group">
+        <button type="button" class="btn btn-primary btn-full" id="generate-ticket-btn" disabled>
+          Create Window Order Ticket
+        </button>
+        <button type="button" class="btn btn-link-muted" id="clear-bag-btn" hidden>
+          Clear Bag
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast notification for quick feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js?v=2" defer></script>
+</body>
+</html>
