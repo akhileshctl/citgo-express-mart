@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
-const PUBLIC_DIR = path.resolve(__dirname, 'public');
+const PUBLIC_DIR = path.resolve(__dirname, '..', 'public');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -92,7 +92,7 @@ function serveStatic(req, res, pathname) {
   });
 }
 
-const server = http.createServer((req, res) => {
+function handleRequest(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = decodeURIComponent(url.pathname);
 
@@ -122,8 +122,13 @@ const server = http.createServer((req, res) => {
   }
 
   serveStatic(req, res, pathname);
-});
+}
 
-server.listen(PORT, HOST, () => {
-  console.log(`CITGO Express Mart server listening on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  const server = http.createServer(handleRequest);
+  server.listen(PORT, HOST, () => {
+    console.log(`CITGO Express Mart server listening on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = handleRequest;
